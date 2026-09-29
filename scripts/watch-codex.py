@@ -2,7 +2,8 @@
 """Stream Codex progress on flash bundles as one line per event.
 
 Watches the Codex thread(s) for messages/turn ends, and school/study/flash/ for
-bundle or CONTRACT-FEEDBACK.md changes (bundles are validated on change).
+bundle or CONTRACT-FEEDBACK.md changes. Changed bundles are validated and, if
+valid, imported into the live app.
 Offsets persist in a state file so re-arming does not repeat old events.
 
 usage: watch-codex.py [--state PATH] [--since-now]
@@ -13,7 +14,7 @@ CODEX_SESSIONS = os.path.expanduser("~/.codex/sessions")
 SCHOOL = "/Users/chriss/Documents/Codex/2026-08-31/i-go-to-iu-bloomington-can/school"
 OUT_DIR = os.path.join(SCHOOL, "study/flash")
 FLASH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VALIDATOR = os.path.join(FLASH, "contract/validate.mjs")
+PUSH = os.path.join(FLASH, "scripts/push.mjs")
 
 args = sys.argv[1:]
 state_path = args[args.index("--state") + 1] if "--state" in args else os.path.join(FLASH, ".watch-codex.json")
@@ -94,10 +95,11 @@ def scan_outputs():
         state["files"][path] = mtime
         name = os.path.relpath(path, SCHOOL)
         if path.endswith(".json"):
-            r = subprocess.run(["node", VALIDATOR, path], capture_output=True, text=True)
+            # push.mjs validates first and only imports a valid bundle; re-imports are idempotent upserts.
+            r = subprocess.run(["node", PUSH, path], capture_output=True, text=True)
             lines = (r.stdout + r.stderr).strip().splitlines()
-            errs = [l for l in lines if l.startswith("ERROR")][:3]
-            emit(f"BUNDLE {name}: {lines[-1] if lines else 'no output'} {' | '.join(errs)}")
+            errs = [l for l in lines if "ERROR" in l][:3]
+            emit(f"BUNDLE {name}: {' / '.join(l for l in lines if l.startswith(('VALID', 'INVALID', 'IMPORTED', 'FAILED')))} {' | '.join(errs)}")
         elif path.endswith(".md"):
             emit(f"FEEDBACK {name} changed: {open(path).read()[:300]}")
 
