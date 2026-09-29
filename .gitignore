@@ -1,0 +1,8 @@
+.watch-codex.json
+node_modules/
+.dev.vars
+.wrangler/
+dist/
+.vapid-public
+.env.local
+worker-configuration.d.ts.bak

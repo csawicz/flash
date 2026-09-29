@@ -1,0 +1,32 @@
+{
+  "name": "flash",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/gen-validator.mjs && tsc -b && vite build",
+    "deploy": "npm run build && wrangler d1 migrations apply flash --remote && wrangler deploy",
+    "typegen": "wrangler types",
+    "validate": "node contract/validate.mjs",
+    "push": "node scripts/push.mjs",
+    "progress": "node scripts/progress.mjs"
+  },
+  "dependencies": {
+    "@block65/webcrypto-web-push": "^2.0.0",
+    "ajv": "^8.17.1",
+    "hono": "^4.13.10",
+    "marked": "^16.0.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "ts-fsrs": "^5.4.2"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.62.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "typescript": "^5.9.0",
+    "vite": "^8.3.1",
+    "wrangler": "^4.143.0"
+  }
+}

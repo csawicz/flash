@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "flash",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "flash",
+      "database_id": "b0922492-c9c8-4fc0-925b-cd62765e97f2",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Every minute: send push notifications for sessions that just came due.
+  "triggers": { "crons": ["* * * * *"] },
+  "vars": {
+    "VAPID_PUBLIC_KEY": "BAWncvmdtLPt0perrhTd6BzulJbPsh5J52o5Boi5FdRd027psiwjqlUK5m7RqhQ1VPV2qczT_nSknX8t8oBeBlM",
+    "VAPID_SUBJECT": "https://flash.cypwnrepo.workers.dev",
+    "DEFAULT_TZ": "America/Indiana/Indianapolis"
+  },
+  "observability": { "enabled": true }
+}

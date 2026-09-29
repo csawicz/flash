@@ -1,0 +1,136 @@
+{
+  "contract": "flash/v1",
+  "generatedAt": "2026-09-29T00:40:00-04:00",
+  "generator": "claude-code:example",
+  "timezone": "America/Indiana/Indianapolis",
+  "notes": "Example bundle for the contract. Cards 1-4 come from the Sep 29 Codex tutoring questions; the plan is illustrative only.",
+  "courses": [
+    {
+      "id": "acct-a200",
+      "name": "Accounting",
+      "code": "BUS-A200",
+      "term": "FA26",
+      "canvasCourseId": "2409003",
+      "color": "#2f6fdf",
+      "topics": [
+        { "id": "basics", "name": "Accounting basics & GAAP" },
+        { "id": "equation", "name": "Accounting equation" },
+        { "id": "statements", "name": "Financial statements" },
+        { "id": "cash-flows", "name": "Cash-flow categories" },
+        { "id": "equity", "name": "Stockholders' equity" },
+        { "id": "accrual", "name": "Accrual vs. cash timing" },
+        { "id": "adjustments", "name": "Adjustments & depreciation" },
+        { "id": "closing", "name": "Closing & accounting cycle" }
+      ]
+    }
+  ],
+  "decks": [
+    {
+      "id": "acct-a200/exam-1",
+      "courseId": "acct-a200",
+      "title": "Exam 1: Chapters 1–2",
+      "kind": "exam",
+      "examAt": "2026-09-29T20:00:00-04:00",
+      "description": "35–45 multiple-choice questions, 75 minutes, Hodge Hall. Four-function calculator only.",
+      "sources": [
+        { "label": "Exam 1 information", "url": "https://iu.instructure.com/courses/2409003/pages/exam-1-information-tuesday-9-slash-29-slash-2026-at-night" },
+        { "label": "Instructor study sheet", "url": "https://iu.instructure.com/courses/2409003/files/210050914?wrap=1" }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "acct-a200/exam-1/unearned-earned-amount",
+      "deckId": "acct-a200/exam-1",
+      "type": "mcq",
+      "topics": ["accrual"],
+      "difficulty": 1,
+      "provenance": "generated",
+      "source": { "label": "Course packet Part 1: deferrals", "url": "https://iu.instructure.com/courses/2409003/files/207023646?wrap=1" },
+      "prompt": "A company receives **$1,200** cash in advance for 3 months of service. At the end of month 1, how much **revenue** has it earned?",
+      "choices": [
+        { "id": "a", "text": "$0", "correct": false, "explanation": "Revenue is recognized as it is earned, not when the contract ends. One month of service was performed, so one month is earned." },
+        { "id": "b", "text": "$400", "correct": true, "explanation": "$1,200 ÷ 3 months = $400 for the one month of service performed." },
+        { "id": "c", "text": "$800", "correct": false, "explanation": "$800 is the part still **unearned**: a liability for the two months of service the company still owes." },
+        { "id": "d", "text": "$1,200", "correct": false, "explanation": "That is the cash received. Cash received before the work creates a liability (unearned revenue), not revenue." }
+      ],
+      "explanation": "Revenue tracks work performed; cash tracks payment. Here the cash came first, so revenue is recognized month by month as the service is done.",
+      "x-origin": "codex tutoring 2026-09-29, question 1"
+    },
+    {
+      "id": "acct-a200/exam-1/unearned-recognition-effect",
+      "deckId": "acct-a200/exam-1",
+      "type": "mcq",
+      "topics": ["accrual", "adjustments"],
+      "difficulty": 2,
+      "provenance": "generated",
+      "source": { "label": "Course packet Part 1: deferrals", "url": "https://iu.instructure.com/courses/2409003/files/207023646?wrap=1" },
+      "prompt": "Same company: at the end of month 1 it records the **$400** of revenue it has earned. What is the effect?",
+      "choices": [
+        { "id": "a", "text": "Cash +$400, Revenue +$400", "correct": false, "explanation": "The cash arrived at the start. Recognizing revenue later brings in no new cash." },
+        { "id": "b", "text": "Unearned revenue −$400, Revenue +$400", "correct": true, "explanation": "A liability goes down and equity goes up (revenue flows into retained earnings). Assets, including cash, are unchanged: a claims exchange." },
+        { "id": "c", "text": "Accounts receivable +$400, Revenue +$400", "correct": false, "explanation": "Accounts receivable is for work done **before** the customer pays. This customer already paid." },
+        { "id": "d", "text": "No entry until all 3 months are done", "correct": false, "explanation": "Accrual accounting records revenue in the period it is earned. Waiting would understate month-1 revenue and overstate the liability." }
+      ],
+      "explanation": "Recognizing revenue ≠ collecting cash. The $1,200 of cash was recorded once, when received."
+    },
+    {
+      "id": "acct-a200/exam-1/wages-payable",
+      "deckId": "acct-a200/exam-1",
+      "type": "mcq",
+      "topics": ["accrual"],
+      "difficulty": 1,
+      "provenance": "generated",
+      "source": { "label": "Course packet Part 1: accruals", "url": "https://iu.instructure.com/courses/2409003/files/207023646?wrap=1" },
+      "prompt": "Employees earn **$500** of wages in September. The company pays them in October. In September, which account increases along with wage expense?",
+      "choices": [
+        { "id": "a", "text": "Accounts payable", "correct": false, "explanation": "It is a payable, but accounts payable is normally for amounts owed to suppliers for purchases on account. Amounts owed to employees go to wages (salaries) payable." },
+        { "id": "b", "text": "Wages payable", "correct": true, "explanation": "The expense is incurred when employees work. The unpaid amount is a liability until October's payment." },
+        { "id": "c", "text": "Unearned revenue", "correct": false, "explanation": "Unearned revenue is cash received from customers before doing the work. It has nothing to do with paying employees." },
+        { "id": "d", "text": "Prepaid wages", "correct": false, "explanation": "Prepaid wages would be an asset for paying employees **before** they work. Here the work came first." }
+      ],
+      "explanation": "Expense when incurred (September); cash when paid (October). In October: Cash −$500, Wages payable −$500, and no new expense."
+    },
+    {
+      "id": "acct-a200/exam-1/ar-vs-unearned",
+      "deckId": "acct-a200/exam-1",
+      "type": "basic",
+      "topics": ["accrual"],
+      "difficulty": 1,
+      "provenance": "generated",
+      "source": { "label": "Course packet Part 1: accruals and deferrals", "url": "https://iu.instructure.com/courses/2409003/files/207023646?wrap=1" },
+      "front": "**Accounts receivable** vs. **unearned revenue**: which is which, and is each an asset or a liability?",
+      "back": "**Accounts receivable** (asset): the work is done and the customer hasn't paid yet.\n\n**Unearned revenue** (liability): the customer paid and the work isn't done yet.",
+      "explanation": "Ask which came first, the work or the cash."
+    }
+  ],
+  "plans": [
+    {
+      "id": "acct-exam-1-day",
+      "title": "Accounting Exam 1: exam day",
+      "replace": true,
+      "sessions": [
+        {
+          "id": "morning-warmup",
+          "title": "Warm-up: equation & statements",
+          "at": "2026-09-29T08:15:00-04:00",
+          "durationMin": 20,
+          "note": "Quick wins before Place and Politics.",
+          "select": { "deckIds": ["acct-a200/exam-1"], "topics": ["equation", "statements"], "count": 10, "strategy": "new" },
+          "notify": { "title": "Accounting: 10-question warm-up", "body": "Equation and financial statements, about 15 minutes." }
+        },
+        {
+          "id": "midday-accruals",
+          "title": "Accruals & deferrals",
+          "at": "2026-09-29T12:45:00-04:00",
+          "durationMin": 30,
+          "note": "Your weak spot: when cash moves vs. when revenue or expense is recognized.",
+          "select": { "deckIds": ["acct-a200/exam-1"], "topics": ["accrual", "adjustments"], "count": 15, "strategy": "weakest" }
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    { "ref": "example: a polling question whose answer depends on an unreadable chart", "reason": "Answer can't be verified without the figure; kept out of the deck until checked." }
+  ]
+}
