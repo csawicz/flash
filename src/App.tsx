@@ -281,6 +281,7 @@ function DeckRow({ state, deck, onOpen }: { state: AppState; deck: Deck; onOpen:
 function DeckScreen({ state, deck, onBack, onPractice }: { state: AppState; deck: Deck; onBack: () => void; onPractice: (title: string, select: Select) => void }) {
   const course = state.courses.find((c) => c.id === deck.courseId);
   const s = deckStats(state, deck.id);
+  const practiceCount = pool(state, { deckIds: [deck.id] }).length;
   const flagged = state.cards.filter((c) => c.deckId === deck.id && state.flags[c.id]);
 
   const topics = useMemo(() => {
@@ -311,8 +312,8 @@ function DeckScreen({ state, deck, onBack, onPractice }: { state: AppState; deck
       </p>
 
       <div className="actions wrap">
-        <button className="primary" onClick={() => onPractice(`${deck.title}: mixed`, { deckIds: [deck.id], count: 10, strategy: "mixed" })}>
-          Practice 10
+        <button className="primary" disabled={practiceCount === 0} onClick={() => onPractice(`${deck.title}: mixed`, { deckIds: [deck.id], count: practiceCount, strategy: "mixed" })}>
+          Practice all {practiceCount}
         </button>
         <button className="secondary" onClick={() => onPractice(`${deck.title}: weakest`, { deckIds: [deck.id], count: 10, strategy: "weakest" })}>
           Weakest 10
@@ -328,7 +329,7 @@ function DeckScreen({ state, deck, onBack, onPractice }: { state: AppState; deck
           <ul className="topics">
             {topics.map((t) => (
               <li key={t.id}>
-                <button className="row" onClick={() => onPractice(t.name, { deckIds: [deck.id], topics: [t.id], count: 10, strategy: "mixed" })}>
+                <button className="row" onClick={() => onPractice(t.name, { deckIds: [deck.id], topics: [t.id], count: t.cards, strategy: "mixed" })}>
                   <span className="grow">
                     {t.name}
                     <span className="bar">
